@@ -9,6 +9,8 @@ function ScreenshotCard() {
       <CardActionArea
         component="a"
         href="https://easyscreenshotplus.com/?utm_source=mdxdocs&utm_medium=referral&utm_campaign=related_tools&utm_content=homepage_card"
+        target="_blank"
+        rel="noopener noreferrer"
         sx={{
           display: "flex",
           flexDirection: { xs: "column", md: "row" },
