@@ -60,6 +60,16 @@
         tag.async = true;
         tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
         document.head.appendChild(tag);
+
+        // MDX Docs changes this label only after the clipboard write succeeds.
+        const copies = new MutationObserver((changes) => {
+          for (const { target } of changes) {
+            if (target.matches('.copy-button button[aria-label="Code copied to clipboard"]')) {
+              window.gtag("event", "code_example_copied");
+            }
+          }
+        });
+        copies.observe(document.documentElement, { subtree: true, attributeFilter: ["aria-label"] });
       })();
     </script>
   </head>
