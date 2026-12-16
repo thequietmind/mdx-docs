@@ -6,7 +6,7 @@ MDX Docs turns MDX files into routed documentation pages with a built-in layout,
 
 MDX Docs is a React + Vite framework for building MDX-powered documentation sites. Write pages in Markdown with embedded React components, and get a fully-featured site with syntax highlighting, dark/light mode, and responsive navigation out of the box.
 
-**Demo:** [https://mdxdocs.com/](https://mdxdocs.com/)
+[Documentation](https://mdxdocs.com/) · [Getting started](https://mdxdocs.com/getting-started/) · [Examples](https://mdxdocs.com/examples/) · [Embedding React](https://mdxdocs.com/embedding-react/)
 
 ![mdx-docs documentation site](https://raw.githubusercontent.com/thequietmind/mdx-docs/main/docs/screenshot.png)
 
@@ -362,6 +362,7 @@ merge driver.
 
 ## Related Projects
 
+- [create-mdx-docs](https://github.com/thequietmind/create-mdx-docs) scaffolds a new MDX Docs site.
 - [https://mdxjs.com/](https://mdxjs.com/)
 
 ## License
