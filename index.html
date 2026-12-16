@@ -41,12 +41,26 @@
       history.replaceState({}, "", url);
     </script>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KF62MPWGFK"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-KF62MPWGFK');
+      (() => {
+        try {
+          if (localStorage.getItem("__analytics_ignore") === "true") return;
+        } catch {
+          // Skip analytics when the preference cannot be read.
+          return;
+        }
+
+        const measurementId = "G-KF62MPWGFK";
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", measurementId);
+
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+        document.head.appendChild(tag);
+      })();
     </script>
   </head>
   <body>
