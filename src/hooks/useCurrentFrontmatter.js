@@ -20,8 +20,9 @@ const readFrontmatter = (component) => {
 
 // Returns the current route's `frontmatter` object (or undefined). Unmatched
 // routes render the 404 page, so they use its frontmatter. That module is
-// imported statically, so its layout is known on the first render; a namespace
-// import tolerates 404 pages (like the built-in one) that don't export it.
+// imported statically, so its layout is known on the first render. 404 pages
+// (like the built-in one) may not export frontmatter; reading it with
+// Reflect.get keeps Rolldown from warning that the import is always undefined.
 // Shared by the per-page layout hooks (`useShowSidebar`, `usePageMaxWidth`).
 export const useCurrentFrontmatter = () => {
   const location = useLocation();
@@ -34,5 +35,5 @@ export const useCurrentFrontmatter = () => {
 
   return currentPage
     ? readFrontmatter(currentPage.component)
-    : notFoundModule.frontmatter;
+    : Reflect.get(notFoundModule, "frontmatter");
 };
