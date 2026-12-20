@@ -5,7 +5,9 @@ import { describe, it, expect } from "vitest";
 import { DocsProvider } from "../../context/DocsProvider";
 
 import { usePageMaxWidth, DEFAULT_CONTENT_MAX_WIDTH } from "../usePageMaxWidth";
+import { useShowFooter } from "../useShowFooter";
 import { useShowSidebar } from "../useShowSidebar";
+import { useShowToolbar } from "../useShowToolbar";
 
 // Mimics the React.lazy payload shape that useCurrentFrontmatter reads from.
 const lazyWithFrontmatter = (frontmatter) => ({
@@ -76,5 +78,33 @@ describe("useShowSidebar (shared frontmatter reader)", () => {
     });
 
     expect(result.current).toBe(false);
+  });
+});
+
+// vitest.config.js resolves the 404 module to the built-in NotFound, which has
+// no frontmatter export.
+describe("page layout on an unknown route with the built-in 404", () => {
+  it("keeps the default layout", () => {
+    const { result } = renderHook(
+      () => ({
+        sidebar: useShowSidebar(),
+        toolbar: useShowToolbar(),
+        footer: useShowFooter(),
+        maxWidth: usePageMaxWidth(),
+      }),
+      {
+        wrapper: createWrapper(
+          pageWithFrontmatter({ sidebar: false, maxWidth: false }),
+          "/missing-page"
+        ),
+      }
+    );
+
+    expect(result.current).toEqual({
+      sidebar: true,
+      toolbar: true,
+      footer: true,
+      maxWidth: DEFAULT_CONTENT_MAX_WIDTH,
+    });
   });
 });
