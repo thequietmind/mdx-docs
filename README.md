@@ -97,7 +97,10 @@ remain interactive.
 
 `404.html` is the site's 404 page, which Netlify, Cloudflare Pages and GitHub
 Pages serve with a 404 status for any unknown URL. It shows `pages/404.mdx` if
-the site has one, and a built-in "Page not found" page otherwise. It's marked
+the site has one, and a built-in "Page not found" page otherwise. The
+frontmatter of `pages/404.mdx` controls the 404 layout just as page frontmatter
+does, so `sidebar`, `toolbar`, `footer` and `maxWidth` apply to `404.html` and
+to unknown URLs in the browser. It's marked
 `noindex`, has no canonical or `og:url` tag, and isn't listed in the sitemap. An
 existing `public/404.html` is never overwritten.
 

@@ -48,7 +48,7 @@ const create404Plugin = () => ({
   load(id) {
     if (id === RESOLVED_VIRTUAL_404_ID) {
       if (hasCustom404) {
-        return `export { default } from "@pages/404.mdx";`;
+        return `export * from "@pages/404.mdx";\nexport { default } from "@pages/404.mdx";`;
       }
       return `export { default } from ${JSON.stringify(builtInNotFoundPath)};`;
     }

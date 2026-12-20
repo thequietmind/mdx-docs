@@ -111,6 +111,15 @@ describe("site prerender", () => {
   const readPage = (path, site = "site") =>
     readFileSync(join(fixtureDirectory, site, "dist", path), "utf8");
 
+  const readBody = (path, site) => {
+    const html = readPage(path, site);
+    return html.slice(html.indexOf("</head>"));
+  };
+
+  const hasSideNavigation = (body) => body.includes('href="/color-mode/"');
+  const hasToolbar = (body) => body.includes("<header");
+  const hasFooter = (body) => body.includes("<footer");
+
   const readClientScripts = (site) => {
     const assetsDirectory = join(fixtureDirectory, site, "dist/assets");
     return readdirSync(assetsDirectory)
@@ -154,6 +163,16 @@ describe("site prerender", () => {
     await buildSite("site-with-404-page", {
       ...siteFiles,
       "pages/404.mdx": "# Lost in the fixture",
+    });
+    await buildSite("site-with-layoutless-404-page", {
+      ...siteFiles,
+      "pages/404.mdx": `---
+sidebar: false
+toolbar: false
+footer: false
+---
+
+# Nowhere in the fixture`,
     });
   }, 90000);
 
@@ -215,5 +234,33 @@ describe("site prerender", () => {
     expect(readClientScripts("site-with-404-page")).toContain(
       "Lost in the fixture"
     );
+  });
+
+  it("renders the default layout in 404.html for a 404 page without frontmatter", () => {
+    const body = readBody("404.html", "site-with-404-page");
+
+    expect(hasSideNavigation(body)).toBe(true);
+    expect(hasToolbar(body)).toBe(true);
+    expect(hasFooter(body)).toBe(true);
+  });
+
+  it("omits the layout elements its pages/404.mdx frontmatter disables", () => {
+    const body = readBody("404.html", "site-with-layoutless-404-page");
+
+    expect(body).toContain("Nowhere in the fixture");
+    expect(hasSideNavigation(body)).toBe(false);
+    expect(hasToolbar(body)).toBe(false);
+    expect(hasFooter(body)).toBe(false);
+  });
+
+  it("keeps the layout on pages of a site whose 404 page disables it", () => {
+    const body = readBody(
+      "color-mode/index.html",
+      "site-with-layoutless-404-page"
+    );
+
+    expect(hasSideNavigation(body)).toBe(true);
+    expect(hasToolbar(body)).toBe(true);
+    expect(hasFooter(body)).toBe(true);
   });
 });
