@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-19
+
+### Added
+
+- A site's `pages/404.mdx` can set `sidebar`, `toolbar`, `footer` and
+  `maxWidth` in its frontmatter, just as a page in the `pages` config does.
+  They apply to unknown URLs in the browser and to the prerendered `404.html`,
+  so a site that draws its own top bar and footer no longer falls back to the
+  docs layout on its 404 page. The built-in "Page not found" page, and a
+  `404.mdx` without these keys, keep the default layout
+
 ## [2.0.3] - 2026-10-12
 
 ### Fixed
